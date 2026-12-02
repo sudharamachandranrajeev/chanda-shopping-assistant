@@ -90,39 +90,22 @@ There are two Linux downloads:
 2. Download the file that fits your system from the Releases page and unpack it.
 3. In the unpacked folder, run `./install.sh` to add Chanda to your app menu. No root needed.
 
-**Arch Linux or Omarchy, from the terminal**
+**Arch Linux or Omarchy: one command to install or update**
 
-1. Install what Chanda needs (Omarchy already has most of it):
+Paste this in a terminal (on Omarchy: <kbd>Super</kbd> + <kbd>Enter</kbd>):
 
-   ```bash
-   sudo pacman -S --needed gtk3 libsecret wpewebkit gnome-keyring curl
-   ```
+```bash
+curl -fsSL https://raw.githubusercontent.com/sudharamachandranrajeev/chanda-shopping-assistant/main/install-linux.sh | bash
+```
 
-2. Download the newest Linux release with the in-app browser, and its checksums, and check them:
-
-   ```bash
-   cd "$(mktemp -d)"
-   url=$(curl -s https://api.github.com/repos/sudharamachandranrajeev/chanda-shopping-assistant/releases \
-     | grep -o 'https://[^"]*linux-x64-wpe\.tar\.gz' | head -n 1)
-   echo "${url:-No download with the in-app browser yet: use the steps under Linux above.}"
-   curl -LO "$url"
-   curl -LO "${url%/*}/SHA256SUMS.txt"
-   sha256sum -c --ignore-missing SHA256SUMS.txt
-   ```
-
-   The check should say `OK` for one file.
-
-3. Unpack it and add Chanda to your app menu (no root needed):
-
-   ```bash
-   tar xzf Chanda-*-linux-x64-wpe.tar.gz
-   ./chanda-*-linux-x64-wpe/install.sh
-   ```
-
-4. Open Chanda from your app menu (on Omarchy, press <kbd>Super</kbd> + <kbd>Space</kbd> and type
-   "Chanda"), or run `chanda` in a terminal. If `chanda` is not found, add `~/.local/bin` to your `PATH`.
-5. To update, repeat steps 2 and 3. To remove it, run `./chanda-*-linux-x64-wpe/install.sh --uninstall`
-   from the folder you unpacked into. Your data stays.
+It installs what Chanda needs (`sudo pacman -S --needed gtk3 libsecret wpewebkit gnome-keyring`),
+downloads the newest release with the in-app browser, checks it against `SHA256SUMS.txt`, and adds
+Chanda to your app menu (on Omarchy, press <kbd>Super</kbd> + <kbd>Space</kbd> and type "Chanda"). Your
+password is asked once, for the libraries only. **To update, run the same line again.** Your data stays.
+To remove Chanda: `curl -fsSL https://raw.githubusercontent.com/sudharamachandranrajeev/chanda-shopping-assistant/main/install-linux.sh | bash -s -- --uninstall`. The same command works on Ubuntu, Debian
+and Fedora, and picks the build without the in-app browser. To read it first:
+[scripts/install-linux.sh](scripts/install-linux.sh) is the installer inside the download;
+[install-linux.sh](install-linux.sh) is the one-command wrapper.
 
 Each release lists SHA-256 checksums in `SHA256SUMS.txt`, if you want to check your download.
 
