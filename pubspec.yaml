@@ -28,9 +28,9 @@ dependencies:
   path_provider: ^2.1.5
   # Picture fingerprints (difference hash) to spot the same product at
   # another shop.
-  image: ^4.12.0
+  image: ^4.13.1
   # Price alerts on the device itself (Android, Linux, Windows).
-  flutter_local_notifications: ^23.0.0
+  flutter_local_notifications: ^23.0.4
   # Background price checks on Android.
   workmanager: ^0.10.10
   # Design tokens, themes and parts from the Nithya Studio kit (Apache-2.0).
@@ -38,7 +38,7 @@ dependencies:
     path: packages/nithya/flutter
   # "Smarter search" (optional download): a sentence-embedding model run on
   # the device, its tokenizer, and SHA-256 checks of the downloaded files.
-  flutter_onnxruntime: 1.9.0
+  flutter_onnxruntime: 1.10.0
   dart_sentencepiece_tokenizer: 1.4.1
   crypto: ^3.0.8
   # Search by photo (camera or gallery on Android, a file on Windows and
